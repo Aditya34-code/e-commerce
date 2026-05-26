@@ -27,7 +27,7 @@ export default function LoginPage() {
             if (!res.ok) {
                 setError(data.error || "Something went wrong");
             } else {
-                // Redirect to home after login
+                localStorage.setItem("userEmail", email);  // ← saves email for cart
                 window.location.href = "/";
             }
         } catch {
@@ -39,12 +39,10 @@ export default function LoginPage() {
 
     return (
         <div className="auth-page">
-            {/* Background blobs */}
             <div className="blob blob-1" />
             <div className="blob blob-2" />
 
             <div className="auth-card">
-                {/* Logo */}
                 <Link href="/" className="auth-brand">
                     <img
                         src="https://cdn-icons-png.flaticon.com/128/12391/12391227.png"
@@ -109,11 +107,7 @@ export default function LoginPage() {
                     {error && <p className="auth-error">{error}</p>}
 
                     <button type="submit" className="auth-btn" disabled={loading}>
-                        {loading ? (
-                            <span className="spinner" />
-                        ) : (
-                            "Sign In"
-                        )}
+                        {loading ? <span className="spinner" /> : "Sign In"}
                     </button>
                 </form>
 

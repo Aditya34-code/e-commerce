@@ -30,7 +30,9 @@ export default function Home() {
         <div className="nav_icons">
           <img className="nav_img" src="https://cdn-icons-png.flaticon.com/128/54/54481.png" alt="" />
           <Link className="route" href="/login_route"><img className="nav_img" src="https://cdn-icons-png.flaticon.com/128/456/456283.png" alt="" /></Link>
-          <img className="nav_img" src="https://cdn-icons-png.flaticon.com/128/3144/3144456.png" alt="" />
+          <Link href="/cart_route">
+            <img className="nav_img" src="https://cdn-icons-png.flaticon.com/128/3144/3144456.png" alt="cart" />
+          </Link>
         </div>
 
       </div>
