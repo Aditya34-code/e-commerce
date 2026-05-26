@@ -1,0 +1,331 @@
+/* ─────────────────────────────────────────────────────────────
+   auth.css  –  shared styles for Login & Signup pages
+   Place this file alongside login/page.tsx & signup/page.tsx
+   ───────────────────────────────────────────────────────────── */
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap");
+
+/* ── Reset / base ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Page layout ──────────────────────────────────────────── */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f0eb;
+    font-family: "DM Sans", sans-serif;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+}
+
+/* ── Decorative blobs ─────────────────────────────────────── */
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.blob-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #f4a261, #e76f51);
+    top: -120px;
+    right: -120px;
+    animation: drift 14s ease-in-out infinite alternate;
+}
+
+.blob-2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #264653, #2a9d8f);
+    bottom: -100px;
+    left: -100px;
+    animation: drift 18s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(30px, 20px) scale(1.06); }
+}
+
+/* ── Card ─────────────────────────────────────────────────── */
+.auth-card {
+    position: relative;
+    z-index: 1;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 2.8rem 2.5rem 2.4rem;
+    width: 100%;
+    max-width: 440px;
+    box-shadow:
+        0 2px 4px rgba(0,0,0,0.04),
+        0 12px 40px rgba(0,0,0,0.10);
+    animation: slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Brand / logo ─────────────────────────────────────────── */
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    margin-bottom: 1.8rem;
+}
+
+.auth-logo {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.auth-brand span {
+    font-family: "Playfair Display", serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: -0.02em;
+}
+
+/* ── Headings ─────────────────────────────────────────────── */
+.auth-title {
+    font-family: "Playfair Display", serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+}
+
+.auth-sub {
+    margin-top: 0.35rem;
+    font-size: 0.92rem;
+    color: #6b7280;
+    margin-bottom: 1.8rem;
+}
+
+/* ── Form ─────────────────────────────────────────────────── */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+/* ── Field group ──────────────────────────────────────────── */
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.field-group label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #374151;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+/* ── Input wrapper ────────────────────────────────────────── */
+.input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 13px;
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.input-wrap input {
+    width: 100%;
+    padding: 0.7rem 3rem 0.7rem 2.5rem;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.95rem;
+    color: #1a1a1a;
+    background: #fafafa;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    outline: none;
+}
+
+.input-wrap input::placeholder {
+    color: #b0b7c3;
+}
+
+.input-wrap input:focus {
+    border-color: #e76f51;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(231, 111, 81, 0.12);
+}
+
+/* ── Show/Hide password toggle ────────────────────────────── */
+.toggle-pw {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #e76f51;
+    letter-spacing: 0.02em;
+    padding: 0;
+    transition: opacity 0.15s;
+}
+
+.toggle-pw:hover {
+    opacity: 0.7;
+}
+
+/* ── Password strength ────────────────────────────────────── */
+.strength-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.strength-fill {
+    height: 4px;
+    border-radius: 4px;
+    transition: width 0.3s, background 0.3s;
+    flex: 1;
+    background: #e5e7eb;
+}
+
+.strength-1 { width: 33%; background: #ef4444; }
+.strength-2 { width: 66%; background: #f59e0b; }
+.strength-3 { width: 100%; background: #22c55e; }
+
+.strength-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6b7280;
+    white-space: nowrap;
+}
+
+/* ── Error / Success messages ─────────────────────────────── */
+.auth-error {
+    font-size: 0.85rem;
+    color: #dc2626;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    margin-top: 0.2rem;
+}
+
+.auth-success {
+    font-size: 0.85rem;
+    color: #16a34a;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    margin-top: 0.2rem;
+}
+
+/* ── Submit button ────────────────────────────────────────── */
+.auth-btn {
+    margin-top: 0.4rem;
+    padding: 0.8rem;
+    background: linear-gradient(135deg, #e76f51, #f4a261);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(231, 111, 81, 0.35);
+    letter-spacing: 0.01em;
+}
+
+.auth-btn:hover:not(:disabled) {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(231, 111, 81, 0.4);
+}
+
+.auth-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.auth-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* ── Loading spinner ──────────────────────────────────────── */
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.65s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── Bottom switch link ───────────────────────────────────── */
+.auth-switch {
+    text-align: center;
+    margin-top: 1.4rem;
+    font-size: 0.88rem;
+    color: #6b7280;
+}
+
+.auth-switch a {
+    color: #e76f51;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.15s;
+}
+
+.auth-switch a:hover {
+    opacity: 0.75;
+    text-decoration: underline;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .auth-title {
+        font-size: 1.55rem;
+    }
+}
